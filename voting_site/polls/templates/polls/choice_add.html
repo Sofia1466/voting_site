@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Додати варіант відповіді{% endblock %}
+
+{% block content %}
+<h1 class="mb-3 fw-bold">Додати варіант відповіді</h1>
+
+<div class="mb-3">
+    <h5>Опитування:</h5>
+    <p class="mb-0">{{ poll.question }}</p>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Варіант відповіді</label>
+                {{ form.text }}
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Зберегти
+            </button>
+            <button type="submit" name="add_another" value="1"
+                    class="btn btn-outline-secondary ms-2">
+                Зберегти і додати ще
+            </button>
+            <a href="{% url 'poll_detail' poll.pk %}" class="btn btn-link ms-2">
+                Повернутися до опитування
+            </a>
+        </form>
+    </div>
+</div>
+
+{% if poll.choices.all %}
+    <h3 class="mt-4 mb-3">Вже додані варіанти</h3>
+    <ul class="list-group">
+        {% for choice in poll.choices.all %}
+            <li class="list-group-item">
+                {{ forloop.counter }}. {{ choice.text }}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

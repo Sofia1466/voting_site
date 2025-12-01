@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Результати: {{ poll.question }}{% endblock %}
+
+{% block content %}
+<h1 class="mb-3 fw-bold">Результати опитування</h1>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <h4 class="card-title mb-3">{{ poll.question }}</h4>
+        {% if poll.description %}
+            <p class="text-muted">{{ poll.description }}</p>
+        {% endif %}
+    </div>
+</div>
+
+{% with total_votes=0 %}
+    {% for c in poll.choices.all %}
+        {% widthratio 1 1 1 as dummy %} {# трюк щоб мати цикл #}
+    {% endfor %}
+{% endwith %}
+
+{% with total=poll.choices.all|length %}
+{% endwith %}
+
+{% with total_votes=0 %}
+{% for choice in poll.choices.all %}
+    {% if forloop.first %}
+        {% with 0 as total_votes %}
+        {% endwith %}
+    {% endif %}
+{% endfor %}
+{% endwith %}
+
+{% with total_votes=poll.choices.all|dictsort:"votes" %}
+{% endwith %}
+
+{% with total_votes=0 %}
+    {% for choice in poll.choices.all %}
+        {% with total_votes|add:choice.votes as total_votes %}
+        {% endwith %}
+    {% endfor %}
+
+    {% if poll.choices.count %}
+        {% for choice in poll.choices.all %}
+            {% if total_votes > 0 %}
+                {% widthratio choice.votes total_votes 100 as percent %}
+            {% else %}
+                {% with 0 as percent %}{% endwith %}
+            {% endif %}
+
+            <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1">
+                    <span>{{ choice.text }}</span>
+                    <span class="text-muted small">
+                        {{ choice.votes }} голос(ів) ({{ percent }}%)
+                    </span>
+                </div>
+                <div class="progress" style="height: 10px;">
+                    <div class="progress-bar" role="progressbar"
+                         style="width: {{ percent }}%;"
+                         aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100">
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">Ще немає варіантів відповіді.</p>
+    {% endif %}
+{% endwith %}
+
+<a href="{% url 'poll_detail' poll.pk %}" class="btn btn-outline-primary mt-3">
+    Повернутися до опитування
+</a>
+{% endblock %}

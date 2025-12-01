@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ poll.question }}{% endblock %}
+
+{% block content %}
+<div class="poll-detail-card card shadow-sm border-0">
+    <div class="card-body">
+        <h1 class="card-title mb-3 fw-bold">{{ poll.question }}</h1>
+
+        {% if poll.description %}
+            <p class="text-muted">{{ poll.description }}</p>
+        {% endif %}
+
+        <p class="text-muted small mb-4">
+            Створено: {{ poll.created_at|date:"d.m.Y H:i" }}
+        </p>
+
+        {% if poll.choices.all %}
+            <form method="post" action="{% url 'poll_vote' poll.pk %}">
+                {% csrf_token %}
+                <div class="list-group mb-4">
+                    {% for choice in poll.choices.all %}
+                        <label class="list-group-item d-flex align-items-center">
+                            <input class="form-check-input me-2" type="radio" name="choice" value="{{ choice.pk }}">
+                            <span>{{ choice.text }}</span>
+                        </label>
+                    {% empty %}
+                        <div class="text-muted">
+                            Для цього опитування ще немає варіантів відповіді.
+                        </div>
+                    {% endfor %}
+                </div>
+
+                {% if poll.choices.count %}
+                    <button type="submit" class="btn btn-primary">
+                        Відправити голос
+                    </button>
+                {% endif %}
+                <a href="{% url 'poll_results' poll.pk %}" class="btn btn-outline-secondary ms-2">
+                    Переглянути результати
+                </a>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

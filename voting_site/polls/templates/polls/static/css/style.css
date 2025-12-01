@@ -1,0 +1,52 @@
+body {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 40%, #f5f7fa 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.footer {
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(90deg, #1e3c72, #2a5298);
+}
+
+.poll-card,
+.poll-detail-card {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.card {
+    border-radius: 16px !important;
+}
+
+.btn-primary {
+    border-radius: 999px;
+}
+
+.navbar-brand {
+    letter-spacing: 0.03em;
+}
+
+.list-group-item {
+    border-radius: 8px !important;
+    margin-bottom: 6px;
+    border: 1px solid #e5e7eb;
+}
+
+.progress {
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 0.4s ease;
+}

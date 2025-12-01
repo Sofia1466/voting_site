@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Створити опитування{% endblock %}
+
+{% block content %}
+<h1 class="mb-4 fw-bold">Створити нове опитування</h1>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Питання</label>
+                {{ form.question }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Опис</label>
+                {{ form.description }}
+            </div>
+            <div class="form-check mb-3">
+                {{ form.is_active }}
+                <label class="form-check-label ms-1">Опитування активне</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Створити опитування
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
